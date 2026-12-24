@@ -12,3 +12,17 @@ node_modules/
 # Model weights
 *.safetensors
 *.bin
+
+# Ignore entire models directory (weights, checkpoints, tokenizer files)
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Ignore large datasets, audio files, and generated outputs (keep data/policies.json!)
+data/*.csv
+data/*.wav
+data/*.mp3
+data/*.m4a
+data/transcripts/
