@@ -3,6 +3,7 @@ import os
 import site
 import time
 from pathlib import Path
+import torch
 
 for _sp in site.getsitepackages():
     for _bin in glob.glob(os.path.join(_sp, "nvidia", "*", "bin")):
@@ -11,16 +12,23 @@ for _sp in site.getsitepackages():
 import av
 from faster_whisper import WhisperModel
 
+
+
 ALLOWED_EXTENSIONS = {".wav", ".mp3", ".m4a", ".flac", ".ogg", ".webm"}
 MAX_FILE_SIZE_MB = 25
 MAX_DURATION_SEC = 900
 
 _model = None
 
+
+
 def get_whisper_model(model_size: str = "small.en") -> WhisperModel:
     global _model
     if _model is None:
-        _model = WhisperModel(model_size, device="cuda", compute_type="float16")
+        if torch.cuda.is_available():
+            _model = WhisperModel(model_size, device="cuda", compute_type="float16")
+        else:
+            _model = WhisperModel(model_size, device="cpu", compute_type="int8")
     return _model
 
 def validate_audio(file_path: str) -> dict:
@@ -45,7 +53,7 @@ def validate_audio(file_path: str) -> dict:
             if not audio_streams:
                 raise ValueError("No audio stream found in file.")
             duration_sec = float(container.duration / av.time_base) if container.duration else 0.0
-    except av.AVError as e:
+    except av.FFmpegError as e:
         raise ValueError(f"COrrupt or unreadeable audio file: {e}") from e
 
     if duration_sec <= 0:
