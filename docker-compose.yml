@@ -15,7 +15,7 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://elysia:elysia_password@db:5432/elysia
+      DATABASE_URL: postgresql+psycopg2://elysia:elysia_password@db:5432/elysia
     ports:
       - "8000:8000"
     volumes:
