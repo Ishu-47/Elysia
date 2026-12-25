@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+psycopg2-binary
+pyjwt
+bcrypt
+python-dotenv
+scikit-learn
+transformers
+faster-whisper
+av<19
+google-genai
